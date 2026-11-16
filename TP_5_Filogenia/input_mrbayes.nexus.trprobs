@@ -1,0 +1,15 @@
+#NEXUS
+[ID: 6007836236]
+[This file contains the trees that were found during the MCMC
+search, sorted by posterior probability. "p" indicates the
+posterior probability of the tree whereas "P" indicates the
+cumulative posterior probability.]
+
+begin trees;
+   translate
+    1 MICU1_Hs,
+    2 MICU2_Hs,
+    3 MICU2_Mm,
+    4 MICU2_Dr;
+   tree tree_1 [p = 1.000, P = 1.000] = [&W 1.000000] (4,(2,3),1);
+end;
