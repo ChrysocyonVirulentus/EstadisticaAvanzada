@@ -20,7 +20,7 @@ begin mrbayes;
     lset rates=gamma;
 
     [ Outgroup Danio rerio ]
-    outgroup MICU2_Dr;
+    outgroup MICU1_Hs;
 
     [ Analisis MCMC ]
     mcmc ngen=1000000
