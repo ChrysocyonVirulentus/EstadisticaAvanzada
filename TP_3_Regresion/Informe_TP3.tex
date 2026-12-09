@@ -1,0 +1,1674 @@
+% !TeX program = pdflatex
+% ============================================================
+% NEON BLACK — LUXURY MINIMAL REPORT TEMPLATE
+% Compiler: pdflatex
+% ============================================================
+
+\documentclass[11pt,a4paper,oneside]{article}
+
+% ------------------------------------------------------------
+% 1. IDIOMA Y FUENTES
+% ------------------------------------------------------------
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+% ------------------------------------------------------------
+% 2. PÁGINA Y MÁRGENES
+% ------------------------------------------------------------
+\usepackage[
+  a4paper,
+  top=2.5cm,
+  left=1cm,
+  right=1cm,
+  bottom=2cm,
+  headheight=15pt,
+  headsep=0.4cm,
+  footskip=0.8cm
+]{geometry}
+
+% ------------------------------------------------------------
+% 3. PALETA NEON BLACK
+% ------------------------------------------------------------
+\usepackage{xcolor}
+
+\definecolor{NeonBlack}{HTML}{111113}
+\definecolor{NeonWhite}{HTML}{F5F5F7}
+\definecolor{NeonCyan}{HTML}{00F5FF}
+\definecolor{NeonOrchid}{HTML}{BA55D3}
+\definecolor{NeonOrange}{HTML}{FF6A00}
+\definecolor{MutedGray}{HTML}{85858E}
+
+\pagecolor{NeonBlack}
+\color{NeonWhite}
+
+% ------------------------------------------------------------
+% 4. TIPOGRAFÍA Y ESPACIADO
+% ------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.15}
+
+\setlength{\parindent}{0.75cm}
+\setlength{\parskip}{0pt}
+
+% ------------------------------------------------------------
+% 5. GRÁFICOS Y FIGURAS
+% ------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+\captionsetup{
+  font={small,color=NeonWhite},
+  labelfont={color=NeonOrchid,bf},
+  justification=centering,
+  singlelinecheck=true,
+  skip=0.10cm
+}
+
+\usepackage{placeins}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit}
+
+% ------------------------------------------------------------
+% 6. TÍTULOS Y SUBTÍTULOS
+% ------------------------------------------------------------
+\usepackage[explicit]{titlesec}
+
+\titleformat{\section}
+  {\fontsize{13}{15}\selectfont\bfseries\color{NeonCyan}}
+  {\thesection.}
+  {0.5em}
+  {#1}
+
+\titleformat{\subsection}
+  {\fontsize{12}{14}\selectfont\bfseries\color{NeonOrchid}}
+  {\thesubsection}
+  {0.5em}
+  {#1}
+
+\titleformat{\subsubsection}
+  {\fontsize{11}{13}\selectfont\bfseries\color{NeonWhite}}
+  {\thesubsubsection}
+  {0.5em}
+  {#1}
+
+\titlespacing*{\section}
+  {0pt}{0.45cm}{0.25cm}
+
+\titlespacing*{\subsection}
+  {0pt}{0.30cm}{0.25cm}
+
+\titlespacing*{\subsubsection}
+  {0pt}{0.25cm}{0.20cm}
+
+% ------------------------------------------------------------
+% 7. ENCABEZADO Y NUMERACIÓN
+% ------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancyfoot[C]{%
+  \textcolor{NeonOrange}{%
+    \fontsize{10}{12}\selectfont
+    --- \thepage\ ---%
+  }%
+}
+
+% ------------------------------------------------------------
+% 8. ENLACES Y METADATOS
+% ------------------------------------------------------------
+\usepackage[
+  colorlinks=true,
+  linkcolor=NeonCyan,
+  urlcolor=NeonOrchid,
+  citecolor=NeonOrchid
+]{hyperref}
+
+\hypersetup{
+  pdftitle={Informe TP3 — Regresion y remuestreo en dinamica molecular},
+  pdfauthor={Nombre del autor}
+}
+
+% ------------------------------------------------------------
+% 9. COMANDOS REUTILIZABLES PARA IMÁGENES Y VARIABLES
+% ------------------------------------------------------------
+% Las imágenes se esperan en la carpeta "figuras" (junto al .tex).
+% Si el archivo no existe, se dibuja el recuadro IMAGE PLACEHOLDER
+% con el nombre del archivo que debe colocarse en esa carpeta.
+
+% \imagenbase{ancho}{alto máx.}{archivo}{leyenda}{etiqueta}
+\newcommand{\imagenbase}[5]{%
+  \par\noindent
+  \begin{center}
+    \begin{minipage}{#1\linewidth}
+      \centering
+      \IfFileExists{#3}{%
+        \includegraphics[
+          width=\linewidth,
+          height=#2,
+          keepaspectratio
+        ]{#3}%
+      }{%
+        \setlength{\fboxsep}{5pt}%
+        \fcolorbox{NeonOrchid}{NeonBlack}{%
+          \parbox[c][2.5cm][c]{0.90\linewidth}{%
+            \centering
+            \textcolor{NeonOrchid}{%
+              \fontsize{10}{12}\selectfont
+              IMAGE PLACEHOLDER\\[2pt]
+              \footnotesize\textcolor{MutedGray}{\texttt{\detokenize{#3}}}%
+            }%
+          }%
+        }%
+      }%
+      \captionof{figure}{#4}%
+      \label{#5}% % Hacerlo así y no continuo para que tome el label -> guarda la referencia al número de figura que acaba de generarse.
+    \end{minipage}
+  \end{center}
+  \vspace{0.25cm}
+}
+
+\newcommand{\imageninforme}[4][0.3333]{%
+  \imagenbase{#1}{0.5\textheight}{#2}{#3}{#4}%
+}
+
+\newcommand{\imagenalta}[4][0.62]{%
+  \imagenbase{#1}{0.78\textheight}{#2}{#3}{#4}%
+}
+
+% ------------------------------------------------------------
+% 10. DATOS DEL INFORME
+% ------------------------------------------------------------
+\newcommand{\TituloInforme}{Regresión, análisis multivariante y métodos de remuestreo aplicados a datos de dinámica molecular}
+\newcommand{\SubtituloInforme}{Análisis estadístico de la dinámica de un túnel del canal TMEM63A}
+\newcommand{\AutorInforme}{Salvatore Nicolás Roberto}
+\newcommand{\Asignatura}{Estadística Avanzada}
+\newcommand{\Profesor}{Sommese Leandro Matias}
+\newcommand{\Institucion}{Universidad Nacional de Quilmes}
+\newcommand{\AnioInforme}{2026}
+
+% ------------------------------------------------------------
+% DOCUMENTO
+% ------------------------------------------------------------
+\begin{document}
+
+% ============================================================
+% PORTADA
+% ============================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+
+  \vspace*{1.5cm}
+
+  \begin{center}
+
+    {\color{NeonCyan}\rule{0.85\linewidth}{0.5pt}}
+
+    \vspace{1.0cm}
+
+    {\fontsize{22}{26}\selectfont
+     \bfseries\color{NeonWhite}
+     \TituloInforme
+     \par}
+
+    \vspace{0.5cm}
+
+    {\fontsize{13}{16}\selectfont
+     \color{NeonCyan}
+     \SubtituloInforme
+     \par}
+
+    \vspace{0.6cm}
+
+    {\fontsize{12}{15}\selectfont
+     \color{NeonOrchid}
+     TRABAJO PRÁCTICO 3 / NEON BLACK
+     \par}
+
+    \vspace{2.0cm}
+
+    {\fontsize{20}{24}\selectfont
+     \underline{\textit{\AutorInforme}}
+     \par}
+
+    \vspace{0.65cm}
+
+    {\fontsize{18}{22}\selectfont
+     \color{NeonWhite}
+     \Asignatura
+     \par}
+
+    \vspace{0.45cm}
+
+    {\fontsize{17}{21}\selectfont
+     \color{NeonWhite}
+     \Profesor
+     \par}
+
+    \vspace{0.45cm}
+
+    {\fontsize{16}{20}\selectfont
+     \color{MutedGray}
+     \Institucion
+     \par}
+
+    \vspace{0.45cm}
+
+    {\fontsize{16}{20}\selectfont
+     \color{NeonOrange}
+     \AnioInforme
+     \par}
+
+    \vfill
+
+    {\color{NeonCyan}\rule{0.85\linewidth}{0.5pt}}
+
+    \vspace{0.4cm}
+
+  \end{center}
+\end{titlepage}
+
+\setcounter{page}{1}
+\pagestyle{fancy}
+
+% ============================================================
+% RESUMEN
+% ============================================================
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+En este trabajo se analiza una trayectoria de dinámica molecular del canal
+de membrana TMEM63A, caracterizando estadísticamente un túnel identificado
+dentro de su estructura en 1055 frames consecutivos. El análisis está centrado en qué características
+estructurales y fisicoquímicas pueden estar asociadas con la variabilidad del túnel y si es posible
+identificar diferentes estados del túnel a lo largo de la trayectoria.
+Se aplican estadística descriptiva, correlación de Pearson con intervalos
+de Fisher, regresión lineal simple y múltiple, factor de inflación de la
+varianza (\textit{Variance Inflation Factor}, VIF), diagnóstico de residuos, análisis de componentes
+principales (\textit{Principal Component Analysis}, PCA),  \textit{clustering} (k-means y Ward), \textit{bootstrap} convencional y
+por bloques, una prueba de permutación y un esquema de validación temporal
+sin fuga de información. Las variables geométricas \texttt{length} y
+\texttt{tortuosity} covarían de forma marcada ($r = 0.67$), mientras que el
+radio del cuello de botella (\texttt{bottleneck\_\allowbreak radius}) se asocia solo
+débilmente con ellas ($R^2$ ajustado $\approx 0.02$ en los modelos simples
+y $0.035$ en el múltiple). El PCA sugiere varias dimensiones de
+variabilidad, el clustering presenta coeficientes de silhouette bajos
+(máximo $0.178$) y los métodos de remuestreo muestran estimaciones estables
+de la pendiente. Se observan cambios aparentes en la media de la longitud y
+la tortuosidad alrededor del \textit{frame} 200. En conjunto, los resultados son
+exploratorios: describen patrones de asociación y evolución temporal, pero
+son inconclusos para sostener estados estructurales discretos ni relaciones
+causales.
+
+\subsection*{Palabras clave}
+dinámica molecular; TMEM63A; regresión lineal; PCA; \textit{clustering}; \textit{bootstrap};
+dependencia temporal; \textit{data leakage}.
+
+% ============================================================
+% ÍNDICE
+% ============================================================
+\tableofcontents
+\thispagestyle{fancy}
+\clearpage
+
+% ============================================================
+% 1. INTRODUCCIÓN
+% ============================================================
+\section{Introducción}
+
+\subsection{Problema biológico}
+
+En biología estructural es frecuente trabajar con datos
+generados a partir de simulaciones de dinámica molecular (DM). En una
+simulación de DM, una estructura molecular se registra a intervalos
+regulares de tiempo en los que se computan cambios de trayectoria de los átomos
+basado en el calculo de fuerzas basadas en modificaciones de gradientes 
+de un potencial energético (en el que se suele incluir componentes eléctricas, fuerzas intermoleculares,
+puentes de hidrógeno, etc.), generando una secuencia de configuraciones
+denominadas \textit{\emph{frames}}. Cada \textit{frame} puede analizarse para obtener
+diferentes características estructurales y fisicoquímicas.
+
+En este trabajo se analiza una trayectoria correspondiente al canal de
+membrana \textbf{TMEM63A}. Para cada frame se identificó y caracterizó un
+túnel dentro de la estructura del canal. El túnel es la vía por la que los
+iones y moléculas pequeñas podrían transitar a través del canal, de modo
+que su geometría (longitud, extensión, tortuosidad, radio del cuello de
+botella) y su perfil fisicoquímico (carga, hidrofobicidad, polaridad,
+coeficientes de partición) son determinantes de la función del canal.
+
+\subsection{Características de los datos}
+
+El archivo \texttt{results.csv} contiene \textbf{1055 observaciones y 20
+variables}. Una característica fundamental de este conjunto de datos es que \textbf{los
+\textit{frames} pertenecen a una misma trayectoria temporal y, por lo tanto, no
+necesariamente son observaciones independientes}. Esto condiciona todo el
+análisis posterior, en particular los métodos de remuestreo y validación.
+
+\subsection{Pregunta estadística}
+
+La pregunta central del trabajo es:
+
+\begin{quote}
+\textit{¿Qué características estructurales y fisicoquímicas están
+asociadas con la variabilidad del túnel de TMEM63A y es posible identificar
+diferentes estados del túnel a lo largo de la trayectoria?}
+\end{quote}
+
+Para responderla se aplican herramientas de correlación, regresión lineal
+y múltiple, diagnóstico de modelos, análisis de componentes principales
+(PCA), clustering, bootstrap, pruebas de permutación y validación con
+cross-validation. Como variable respuesta de los modelos se adopta el radio
+del cuello de botella (\texttt{bottleneck\_\allowbreak radius}), por ser la medida local
+más directamente vinculada con el paso a través del túnel.
+
+% ============================================================
+% 2. MATERIALES Y MÉTODOS
+% ============================================================
+\section{Materiales y Métodos}
+
+\subsection{Dataset}
+
+En el dataset \texttt{results.csv} mencionado, cada fila corresponde a un \textit{frame} de la trayectoria y describe
+propiedades geométricas y fisicoquímicas del túnel: \texttt{length},
+\texttt{dz}, \texttt{tortuosity}, \texttt{bottleneck\_\allowbreak radius},
+\texttt{bottleneck\_\allowbreak free\_\allowbreak radius}, \texttt{bottleneck\_\allowbreak bradius}, \texttt{n\_\allowbreak layers},
+\texttt{charge}, \texttt{ionizable}, \texttt{num\_\allowbreak positives}, \texttt{num\_\allowbreak negatives},
+\texttt{hydrophobicity}, \texttt{hydropathy}, \texttt{polarity}, \texttt{logp},
+\texttt{logd}, \texttt{logs} y \texttt{mutability}, más dos identificadores
+(\texttt{frame}, \texttt{recipe\_\allowbreak id}).
+No se registraron datos faltantes en ninguna variable (conteo de
+nulos igual a 0 en las 20 columnas). Todas las variables son numéricas:
+\texttt{int64} para los identificadores y los conteos de residuos y de
+carga, y \texttt{float64} para las variables geométricas y fisicoquímicas
+continuas. Las variables se emplean en las unidades originales del archivo,
+que no especifica unidades explícitas.
+
+\subsection{Variables utilizadas y criterios de selección}
+
+El criterio de selección fue el siguiente:
+
+\begin{itemize}
+  \item \texttt{recipe\_\allowbreak id}: se \textbf{excluye} del análisis por ser una
+  variable constante (varianza cero, un único valor 0). No aporta
+  información.
+  \item \texttt{frame}: es un \textbf{identificador temporal}. Se usa para ordenar la trayectoria y para
+  el análisis temporal.
+  \item \texttt{bottleneck\_\allowbreak bradius}: se \textbf{excluye} por ser redundante
+  con \texttt{bottleneck\_\allowbreak radius}. Ambas comparten media, mediana, desviación
+  estándar, mínimo, máximo e IQR idénticos.
+  \item \texttt{bottleneck\_\allowbreak free\_\allowbreak radius}: se utiliza como variable de contraste
+  en la correlación y la regresión simple, pero se excluye del PCA y del
+  clustering por su alta correlación con el radio ($r = 0.77$).
+  \item \texttt{ionizable}, \texttt{num\_\allowbreak positives} y \texttt{num\_\allowbreak negatives}: se
+  excluyen del PCA y del clustering por ser componentes de la carga neta
+  (\texttt{charge}), para evitar la sobrerrepresentación de propiedades muy
+  similares.
+  \item Para la regresión múltiple se parte de los predictores
+  \texttt{tortuosity}, \texttt{length}, \texttt{polarity}, \texttt{hydrophobicity} y
+  \texttt{charge}, y se evalúa posteriormente su redundancia mediante la
+  matriz de correlación y el VIF.
+  \item Para PCA y clustering se emplean diez variables:
+  \texttt{length}, \texttt{dz}, \texttt{tortuosity}, \texttt{bottleneck\_\allowbreak radius},
+  \texttt{n\_\allowbreak layers}, \texttt{charge}, \texttt{hydrophobicity}, \texttt{polarity},
+  \texttt{logd} y \texttt{mutability}.
+\end{itemize}
+
+La selección de grupos de variables potencialmente redundantes por
+construcción (medidas del cuello de botella; carga e ionizables; perfil
+lipofílico) es una hipótesis inicial: la redundancia estadística se
+confirma o descarta con los análisis de correlación y VIF.
+
+\subsection{Métodos estadísticos}
+
+\textbf{Exploración.} Para cada variable cuantitativa se calcularon media,
+mediana, desviación estándar, mínimo, máximo y rango intercuartílico
+(IQR $=$ Q3 $-$ Q1). Se construyeron histogramas (30 \textit{bins}) con una medida
+de tendencia central sobrepuesta y boxplots. La dispersión relativa se
+cuantificó con el coeficiente de variación (CV $=$ DE / $|$media$|$
+$\times$ 100). La asimetría se evaluó con el coeficiente de skewness y la
+regla indicada en el Anexo, y los valores extremos con el criterio de
+Tukey (fuera de $[$Q1 $-$ 1.5$\times$IQR; Q3 $+$ 1.5$\times$IQR$]$).
+
+\textbf{Correlación.} Se empleó la correlación de Pearson con intervalo de
+confianza del 95\,\% mediante la transformación de Fisher y contraste de
+hipótesis de $\rho = 0$. Además del p-value, se informa la magnitud del
+efecto, dado que una asociación puede presentar un p-value pequeño y
+representar una relación débil.
+
+\textbf{Regresión y diagnóstico.} Se ajustaron modelos de regresión lineal
+por mínimos cuadrados ordinarios (\textit{Ordinary Low Squared-Roots}, OLS) con \texttt{bottleneck\_\allowbreak radius} como
+respuesta: tres modelos simples y un modelo múltiple. La multicolinealidad
+se evaluó con la matriz de correlación entre predictores y VIF. El diagnóstico incluyó residuos vs.\
+valores ajustados (linealidad y homocedasticidad), Q--Q plot e histograma
+de residuos (normalidad), prueba de Breusch--Pagan (homocedasticidad),
+estadístico de Durbin--Watson (autocorrelación residual), leverage (umbral
+$2p/n$) y distancia de Cook (umbral $4/n$).
+
+\textbf{PCA.} Se aplicó PCA sobre las variables estandarizadas
+(media 0, desviación 1). La estandarización se justifica porque las
+variables se encuentran en escalas muy diferentes (por ejemplo,
+\texttt{length} y \texttt{n\_\allowbreak layers} del orden de 100, frente a \texttt{logd} o
+\texttt{hydrophobicity} del orden de 0.1); sin ella, las variables de mayor
+escala dominarían los componentes. Se analizaron scree plot, varianza
+explicada y acumulada, proyección PC1 vs.\ PC2 y loadings (correlaciones
+entre variables y componentes).
+
+\textbf{Clustering.} Se aplicaron k-means (20 inicializaciones, semilla
+42, $k = 2,\dots,6$) y clustering jerárquico aglomerativo con enlace de
+Ward, ambos sobre las variables estandarizadas. El número de clusters no
+se fijó arbitrariamente: se emplearon el método del codo (inercia), el
+coeficiente de silhouette y el dendrograma. La concordancia entre ambos
+métodos se midió con el índice de Rand ajustado (ARI). Los criterios de
+interpretación de silhouette y ARI se resumen en el Anexo.
+
+\subsection{Métodos de remuestreo}
+
+\begin{itemize}
+  \item \textbf{Bootstrap convencional}: 2000 réplicas con reemplazo de
+  frames individuales, aplicado a la correlación entre
+  \texttt{bottleneck\_\allowbreak radius} y \texttt{tortuosity} y a la pendiente del modelo
+  \texttt{bottleneck\_\allowbreak radius} $\sim$ \texttt{tortuosity}. Intervalos percentil del
+  95\,\%, comparados con los intervalos paramétricos (Fisher y OLS).
+  \item \textbf{Block bootstrap}: 2000 réplicas con bloques móviles de
+  frames consecutivos (longitud inicial 10, regla $n^{1/3}$), con análisis
+  de sensibilidad a la longitud del bloque (6, 10 y 32). Se aplicó además
+  una variante segmentada por tramos estructurales (frames 0--199,
+  200--799 y 800--1054), motivada por los cambios observados en el análisis
+  temporal.
+  \item \textbf{Prueba de permutación}: diferencia de medias de
+  \texttt{bottleneck\_\allowbreak radius} entre los dos clusters de k-means con $k = 2$,
+  con 10\,000 permutaciones de las etiquetas (semilla 42) y p-value
+  bilateral con corrección de Monte Carlo.
+\end{itemize}
+
+\subsection{Métodos de validación}
+
+La validación del rendimiento predictivo se diseñó para evitar
+\emph{data leakage}. Los datos se dividieron de forma \textbf{cronológica}
+(80\,\% entrenamiento, 844 frames; 20\,\% test final, 211 frames). La
+selección de variables (\texttt{SelectKBest} con estadístico $F$ de
+regresión y $k = 3$) y el ajuste del modelo lineal se encapsularon en un
+\texttt{Pipeline}, de modo que se reaprenden únicamente con los datos de
+entrenamiento de cada partición. Se utilizó validación cruzada temporal
+(\texttt{TimeSeriesSplit}, 5 particiones), con el RMSE como métrica, y el
+conjunto de test final se mantuvo intacto hasta la evaluación definitiva
+(Figura~\ref{fig:pipeline}).
+
+El análisis se implementó en Python v 3.12 con \texttt{pandas v 3.1.1}, \texttt{numpy v 2.5.5},
+\texttt{scipy 1.81.1}, \texttt{statsmodels v 0.15.0}, \texttt{scikit-learn v 1.9.1},
+\texttt{matplotlib v 3.11.2} y \texttt{seaborn v 0.13.2} (entorno Jupyter).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  every node/.style={font=\scriptsize},
+  caja/.style={draw=MutedGray, fill=NeonBlack, text=NeonWhite, rounded corners=3pt,
+               align=center, text width=3.5cm, minimum height=0.85cm, inner sep=3pt},
+  cian/.style={caja, draw=NeonCyan, line width=0.9pt},
+  orq/.style={caja, draw=NeonOrchid, line width=0.9pt},
+  nar/.style={caja, draw=NeonOrange, line width=0.9pt},
+  flecha/.style={-{Stealth[length=2mm]}, color=NeonCyan, line width=0.7pt}
+]
+  \node[cian] (A) at (0,0)     {Dataset completo (1055 frames)};
+  \node[caja] (B) at (0,-1.4)  {División cronológica 80/20};
+  \node[caja] (C) at (0,-2.8)  {Datos de entrenamiento (844)};
+  \node[caja] (H) at (5.6,-2.8) {Datos de prueba finales (211)};
+  \node[caja] (D) at (0,-4.2)  {Validación cruzada temporal\\(TimeSeriesSplit, 5 particiones)};
+  \node[orq]  (E) at (-3.9,-5.9) {Selección de variables solo con entrenamiento};
+  \node[caja] (F) at (0,-5.9)  {Ajuste del modelo lineal};
+  \node[caja] (G) at (3.9,-5.9) {Evaluación en la partición de validación};
+  \node[draw=MutedGray, dashed, rounded corners=4pt, fit=(E)(F)(G), inner sep=6pt,
+        label={[text=MutedGray]above left:por cada partición}] (cajaCV) {};
+  \node[caja] (I) at (0,-7.7)  {Modelo y variables seleccionados};
+  \node[caja] (J) at (0,-9.1)  {Reajuste con todo el entrenamiento};
+  \node[caja] (K) at (0,-10.5) {Predicción sobre test final};
+  \node[nar]  (L) at (0,-11.9) {RMSE final};
+  \draw[flecha] (A) -- (B);
+  \draw[flecha] (B) -- (C);
+  \draw[flecha] (B.east) -| (H.north);
+  \draw[flecha] (C) -- (D);
+  \draw[flecha] (D) -- (F.north |- cajaCV.north);
+  \draw[flecha] (E) -- (F);
+  \draw[flecha] (F) -- (G);
+  \draw[flecha] (cajaCV.south) -- (I);
+  \draw[flecha] (I) -- (J);
+  \draw[flecha] (J) -- (K);
+  \draw[flecha] (H.south) |- (K.east);
+  \draw[flecha] (K) -- (L);
+\end{tikzpicture}
+\caption{Esquema de validación sin fuga de información: la selección de
+variables se realiza únicamente con los datos de entrenamiento, dentro de
+cada partición de la validación cruzada temporal, y el test final se evalúa
+una sola vez al final.}
+\label{fig:pipeline}
+\end{figure}
+
+% ============================================================
+% 3. RESULTADOS
+% ============================================================
+\section{Resultados}
+
+\subsection{Exploración del dataset}
+
+En la exploración del \textit{dataset} como se ha mencionado anteriormente, cada variable tiene una naturaleza diferente: \texttt{frame} es un índice de observación y no representa una característica experimental
+biológica; \texttt{recipe\_\allowbreak id} no aporta información (es constante); otras son
+variables cuantitativas continuas que pueden analizarse con medidas de
+tendencia central y dispersión, como \texttt{length} o \texttt{dz}; y otras son
+variables de conteo entero, como \texttt{charge}, \texttt{num\_\allowbreak positives} o
+\texttt{num\_\allowbreak negatives}.
+
+\begin{table}[H]
+\centering
+\caption{Estadísticos descriptivos de las 20 variables.}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+\textbf{Variable} & \textbf{Media} & \textbf{Mediana} & \textbf{DE} &
+\textbf{Mín.} & \textbf{Máx.} & \textbf{IQR} \\
+\hline
+\texttt{frame} & 527,00 & 527,00 & 304,70 & 0 & 1054 & 527,00 \\
+\texttt{recipe\_\allowbreak id} & 0,00 & 0,00 & 0,00 & 0 & 0 & 0,00 \\
+\texttt{length} & 152,72 & 149,69 & 19,92 & 103,35 & 233,13 & 25,73 \\
+\texttt{dz} & 77,27 & 77,07 & 7,35 & 60,67 & 97,39 & 11,32 \\
+\texttt{tortuosity} & 1,98 & 1,96 & 0,17 & 1,58 & 2,61 & 0,22 \\
+\texttt{bottleneck\_\allowbreak radius} & 0,31 & 0,28 & 0,24 & $-$0,21 & 1,54 & 0,29 \\
+\texttt{bottleneck\_\allowbreak free\_\allowbreak radius} & 0,44 & 0,42 & 0,31 & $-$0,30 & 1,75 & 0,36 \\
+\texttt{bottleneck\_\allowbreak bradius} & 0,31 & 0,28 & 0,24 & $-$0,21 & 1,54 & 0,29 \\
+\texttt{n\_\allowbreak layers} & 130,45 & 129,00 & 18,44 & 85 & 199 & 24,00 \\
+\texttt{charge} & $-$0,57 & $-$1,00 & 2,32 & $-$8 & 6 & 3,00 \\
+\texttt{ionizable} & 11,39 & 11,00 & 2,86 & 2 & 29 & 4,00 \\
+\texttt{num\_\allowbreak positives} & 5,41 & 5,00 & 1,68 & 1 & 13 & 2,00 \\
+\texttt{num\_\allowbreak negatives} & 5,98 & 6,00 & 1,99 & 1 & 16 & 2,00 \\
+\texttt{hydrophobicity} & 0,08 & 0,07 & 0,14 & $-$0,30 & 0,61 & 0,19 \\
+\texttt{hydropathy} & $-$0,25 & $-$0,24 & 0,42 & $-$1,39 & 0,95 & 0,59 \\
+\texttt{polarity} & 10,94 & 10,90 & 2,30 & 2,21 & 18,16 & 3,09 \\
+\texttt{logp} & 0,85 & 0,83 & 0,15 & 0,39 & 1,43 & 0,19 \\
+\texttt{logd} & 0,34 & 0,32 & 0,22 & $-$0,27 & 1,37 & 0,29 \\
+\texttt{logs} & $-$0,07 & $-$0,06 & 0,18 & $-$0,80 & 0,40 & 0,24 \\
+\texttt{mutability} & 78,55 & 79,00 & 2,24 & 71 & 85 & 3,00 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+Como puede observarse, en \texttt{length},\texttt{dz}, \texttt{tortuosity}, \texttt{logp} y \texttt{logd}
+la diferencia entre la mediana y la media es pequeña y el IQR es coherente con la desviación
+estándar. En cambio, en \texttt{charge} la diferencia entre media y mediana es
+más apreciable, y en las variables del cuello de botella la distribución
+carece de simetría respecto del mínimo y el máximo.
+
+\subsubsection{Distribuciones}
+
+Se seleccionaron seis variables relevantes: \texttt{length},
+\texttt{tortuosity}, \texttt{charge}, \texttt{hydrophobicity},
+\texttt{bottleneck\_\allowbreak radius} y \texttt{logd} (Figura~\ref{fig:hist}).
+
+\imageninforme[0.9]{figuras/fig01_histogramas.png}
+  {Histogramas (30 bins) de las seis variables seleccionadas, con su medida
+  de tendencia central (línea punteada amarilla; mediana para longitud,
+  tortuosidad y radio del cuello de botella, y media para carga,
+  hidrofobicidad y logD). Eje horizontal: valor de la variable; eje
+  vertical: frecuencia (número de frames).}
+  {fig:hist}
+
+\begin{table}[H]
+\centering
+\caption{Resumen de distribución y valores extremos (criterio de Tukey,
+1.5$\times$IQR).}
+\small
+\begin{tabular}{lrrrrl}
+\hline
+\textbf{Variable} & \textbf{Skewness} & \textbf{CV (\%)} &
+\textbf{IQR} & \textbf{N outliers} & \textbf{Forma} \\
+\hline
+\texttt{length} & 0,63 & 13,0 & 25,73 & 15 & mod.\ asim.\ derecha \\
+\texttt{tortuosity} & 0,54 & 8,4 & 0,22 & 15 & mod.\ asim.\ derecha \\
+\texttt{charge} & $-$0,03 & 409,8 & 3,00 & 13 & aprox.\ simétrica \\
+\texttt{hydrophobicity} & 0,19 & 182,7 & 0,19 & 6 & aprox.\ simétrica \\
+\texttt{bottleneck\_\allowbreak radius} & 0,94 & 76,2 & 0,29 & 23 & mod.\ asim.\ derecha \\
+\texttt{logd} & 0,33 & 66,4 & 0,29 & 11 & aprox.\ simétrica \\
+\hline
+\end{tabular}
+\end{table}
+
+Tanto \texttt{length}, \texttt{tortuosity} y \texttt{bottleneck\_\allowbreak radius} 
+como pudo verse en la figura y en la tabla,  son moderadamente asimétricas hacia la derecha,
+mientras que \texttt{charge}, \texttt{hydrophobicity} y \texttt{logd} son aproximadamente simétricas.
+De hecho, por la medición del skewness y la observación del histograma, se encuentran algunas
+asimétricas, como el radio del cuello de botella (skewness = 0,94) y otras
+moderadas, como la longitud (0,63) o la tortuosidad (0,54), mientras que
+\texttt{charge} ($-0.03$) e \texttt{hydrophobicity} (0,19) presentan
+distribuciones aproximadamente simétricas.
+
+\imageninforme[0.42]{figuras/fig02_boxplot_bottleneck.png}
+  {Boxplot del radio del cuello de botella (eje vertical: radio). La
+  mediana (línea amarilla) se ubica en 0,282, y se observan 23 valores
+  extremos por encima del límite superior de Tukey.}
+  {fig:box_bn}
+
+\imageninforme[0.42]{figuras/fig03_boxplot_carga.png}
+  {Boxplot de la carga neta del túnel (eje vertical: carga, en unidades de
+  carga entera). Se identifican 13 valores extremos, tanto negativos
+  ($-8$, $-7$) como positivos (6).}
+  {fig:box_ch}
+
+Aquellas variables que presentan mayor variabilidad de las elegidas,
+dadas sus desviaciones estándar, IQR, mínimo y máximo, y habiendo estimado
+el CV, son el \texttt{bottleneck\_\allowbreak radius} (CV = 76\,\%) y
+\texttt{logd} (CV = 66\,\%). Ambas cumplen CV $>$ 30\,\% con una desviación
+estándar de la misma magnitud que la mediana o la media. El CV de
+\texttt{charge} e \texttt{hydrophobicity} está artificialmente elevado, dado que
+sus medias son cercanas a 0: en el caso de la carga, la desviación estándar
+absoluta es de un orden mayor que la media. Por último, \texttt{length} y
+\texttt{tortuosity}, con CV $<$ 30\,\% y desviaciones estándar de un orden
+menor que la mediana o la media, son de baja variabilidad en comparación.
+
+Aunque, existe esta asimetría y variabilidad extrema en alguna variables, esto no implica
+que necesariamente deban eliminarse valores extremos o \textit{outliers}. Algunos
+\textit{outliers} forman parte de la distribución dada su asimetría, como ocurre en
+el radio del cuello de botella. Esto puede deberse a que en datos de dinámica molecular los extremos
+no son necesariamente errores de medición: pueden ser \textit{frames} en los que el
+túnel adopta configuraciones abiertas o colapsadas reales. Antes de decidir
+su eliminación debe determinarse si corresponden a errores o artefactos, o
+si representan observaciones válidas de la dinámica estudiada; por lo
+tanto, los \textit{outliers} deben investigarse antes de decidir su exclusión.
+
+\subsection{Correlación}
+
+Se construyó la matriz de correlación de Pearson para nueve variables
+cuantitativas (Figura~\ref{fig:heat}), con énfasis en las relaciones del
+radio del cuello de botella.
+
+\imageninforme[0.6]{figuras/fig05_heatmap_correlacion.png}
+  {Matriz de correlación de Pearson entre nueve variables cuantitativas
+  (escala de color: coeficiente de correlación, de $-$1 a 1). El radio del
+  cuello de botella solo correlaciona fuertemente con su radio libre
+  ($r = 0.77$); las correlaciones más altas aparecen entre
+  hidrofobicidad y logD (0.87), longitud y dz (0.76) y longitud y
+  tortuosidad (0.67).}
+  {fig:heat}
+
+\begin{table}[H]
+\centering
+\caption{Correlaciones de Pearson seleccionadas ($n = 1055$), con intervalo
+de confianza del 95\,\% (Fisher) y p-value del contraste de $\rho = 0$.}
+\small
+\begin{tabular}{lrcrl}
+\hline
+\textbf{Asociación} & \textbf{$r$} & \textbf{IC 95\,\%} &
+\textbf{p-value} & \textbf{Magnitud} \\
+\hline
+\texttt{logd} -- \texttt{hydrophobicity} & 0,870 & [0,855, 0,884] & $<10^{-16}$ & fuerte \\
+\texttt{tortuosity} -- \texttt{length} & 0,674 & [0,639, 0,705] & $<10^{-16}$ & moderada--fuerte \\
+\texttt{bottleneck\_\allowbreak radius} -- \texttt{bottleneck\_\allowbreak free\_\allowbreak radius} & 0,773 & [0,747, 0,796] & $<10^{-16}$ & fuerte \\
+\texttt{charge} -- \texttt{hydrophobicity} & 0,352 & [0,298, 0,404] & $<10^{-16}$ & débil--moderada \\
+\texttt{bottleneck\_\allowbreak radius} -- \texttt{length} & $-$0,146 & [$-$0,205, $-$0,086] & $1.9\times10^{-6}$ & muy débil \\
+\texttt{bottleneck\_\allowbreak radius} -- \texttt{tortuosity} & $-$0,154 & [$-$0,212, $-$0,094] & $5.4\times10^{-7}$ & muy débil \\
+\texttt{bottleneck\_\allowbreak radius} -- \texttt{dz} & $-$0,063 & [$-$0,123, $-$0,002] & 0,041 & casi nula \\
+\hline
+\end{tabular}
+\end{table}
+
+Entre las correlaciones elegidas: 
+\begin{itemize}
+  \item \textbf{LogD vs.\ hidrofobicidad.} El coeficiente de Pearson de 0,87 indica
+una asociación positiva fuerte, y el p-value (prácticamente 0) confirma que
+es estadísticamente significativa. A medida que aumenta el logD (mayor
+lipofilia), la hidrofobicidad del túnel también tiende a ser mayor, lo cual
+tiene sentido bioquímico: ambas variables son medidas relacionadas con las
+propiedades de interacción con entornos lipídicos y acuosos.
+
+\imageninforme[0.42]{figuras/fig06_disp_logd_hidrofobicidad.png}
+  {Dispersión de la hidrofobicidad (eje vertical) frente a logD (eje
+  horizontal); cada punto es un frame. Relación lineal positiva clara
+  ($r = 0,87$).}
+  {fig:d1}
+
+  \item \textbf{Radio del cuello de botella vs.\ longitud.} El coeficiente de
+$-0,146$ indica una asociación negativa muy débil, pero significativa
+($p = 1.9\times10^{-6}$). En general, un túnel más largo tiende a tener un
+cuello de botella ligeramente más estrecho, pero la magnitud del efecto es
+pequeña: la longitud explica solo una pequeña porción de la variabilidad del
+radio.
+
+\imageninforme[0.42]{figuras/fig07_disp_radio_longitud.png}
+  {Dispersión de la longitud del túnel (eje vertical) frente al radio del
+  cuello de botella (eje horizontal). La nube de puntos es amplia y sin
+  tendencia visible ($r = -0.146$).}
+  {fig:d2}
+
+  \item \textbf{Tortuosidad vs.\ longitud.} El coeficiente de 0,674 indica una
+asociación positiva (no muy fuerte) con significancia estadística
+($p < 10^{-16}$). La tortuosidad y la longitud del túnel son dependientes:
+un túnel más tortuoso puede ser más largo en este contexto. Bioquímicamente,
+esto podría indicar que la complejidad del camino está relacionada
+parcialmente con la extensión total del túnel en el rango observado (no se
+sabe aún, con solo esta correlación, si es la única variable involucrada).
+
+\imageninforme[0.42]{figuras/fig08_disp_tortuosidad_longitud.png}
+  {Dispersión de la longitud (eje vertical) frente a la tortuosidad (eje
+  horizontal). Asociación positiva moderada ($r = 0,674$).}
+  {fig:d3}
+
+  \item \textbf{Carga vs.\ hidrofobicidad.} El coeficiente de 0,352 indica una
+asociación positiva débil a moderada, significativa ($p < 10^{-16}$). La
+carga puede tener un efecto en la lipofilicidad del túnel; en el gráfico se
+observa que la hidrofobicidad tiende a ser más elevada cuando la carga se
+aproxima a 0, y menor para cargas muy negativas.
+
+\imageninforme[0.42]{figuras/fig09_disp_carga_hidrofobicidad.png}
+  {Dispersión de la hidrofobicidad (eje vertical) frente a la carga neta
+  (eje horizontal; variable entera). Se aprecia el aumento de la
+  hidrofobicidad desde cargas negativas hacia valores cercanos a cero.}
+  {fig:d4}
+
+  \item \textbf{Radio del cuello de botella vs.\ dz.} El coeficiente de $-0,063$
+indica una asociación casi nula, apenas significativa ($p = 0,041$). No hay
+relación que justifique una interpretación biológica.
+
+  \item \textbf{Radio del cuello de botella vs.\ tortuosidad.} El coeficiente de
+$-0,154$ indica una asociación negativa muy débil, significativa
+($p = 5.4\times10^{-7}$). Junto con la anterior, o bien no hay realmente un
+efecto biológico y las variables son independientes, o este efecto es muy
+bajo y podría despreciarse dada la baja correlación.
+
+  \item \textbf{Radio del cuello de botella vs.\ radio libre.} El coeficiente de
+0,773 indica una asociación positiva fuerte. Esto es esperable al tratarse
+de dos parámetros de la misma magnitud del túnel, estimados con criterios
+diferentes: uno considera el radio de van der Waals de los átomos y el otro
+no, o bien ignora la ocupación rígida de los átomos adyacentes.
+
+\end{itemize}
+
+\subsection{Regresión}
+
+\subsubsection{Regresión lineal simple}
+
+Se ajustaron tres modelos simples con \texttt{bottleneck\_\allowbreak radius} como
+respuesta. La tortuosidad y la longitud se eligieron por ser candidatas
+geométricas con asociación débil pero significativa con el radio; el radio
+libre, como contraste de una asociación fuerte entre dos medidas de la misma
+propiedad (Tabla~\ref{tab:simples}).
+
+\begin{table}[H]
+\centering
+\caption{Regresiones lineales simples con \texttt{bottleneck\_\allowbreak radius} como
+respuesta ($n = 1055$). Entre paréntesis, error estándar; entre corchetes,
+IC del 95\,\%.}
+\label{tab:simples}
+\small
+\begin{tabular}{lccccc}
+\hline
+\textbf{Predictor} & \textbf{Intercepto} & \textbf{Pendiente} &
+\textbf{p-value (pend.)} & \textbf{$R^2$} & \textbf{$R^2$ aj.} \\
+\hline
+\texttt{tortuosity} & 0,737 (0,085) & $-$0,2166 (0,043) & $5.4\times10^{-7}$ & 0,024 & 0,023 \\
+ & [0,570, 0,904] & [$-$0,301, $-$0,132] & & & \\
+\texttt{length} & 0,573 (0,056) & $-$0,0017 ($<$0,001) & $1.9\times10^{-6}$ & 0,021 & 0,020 \\
+ & [0,464, 0,682] & [$-$0,002, $-$0,001] & & & \\
+\texttt{bottleneck\_\allowbreak free\_\allowbreak radius} & 0,047 (0,008) & 0,5923 (0,015) & $3.3\times10^{-210}$ & 0,597 & 0,597 \\
+ & [0,031, 0,063] & [0,563, 0,622] & & & \\
+\hline
+\end{tabular}
+\end{table}
+
+Las ecuaciones ajustadas son (con $b_r$ = radio del cuello de botella,
+$tor$ = tortuosidad, $l$ = longitud y $b_{fr}$ = radio libre):
+
+\begin{center}
+$b_r = 0,737 - 0,2166\,tor$ \qquad
+$b_r = 0,573 - 0,0017\,l$ \qquad
+$b_r = 0,047 + 0,5923\,b_{fr}$
+\end{center}
+
+\textbf{Modelo 1 (tortuosidad).} Por cada unidad de aumento de la
+tortuosidad, el radio del cuello de botella disminuye 0,216 unidades. La
+relación es estadísticamente significativa ($p = 5,4\times10^{-7}$), pero
+el $R^2$ es muy bajo (0,023 ajustado): la tortuosidad explica muy poca de
+la variabilidad del radio.
+
+\textbf{Modelo 2 (longitud).} Por cada unidad de aumento de la longitud, el
+radio disminuye 0,0017 unidades. La relación es significativa
+($p = 1,9\times10^{-6}$), pero el $R^2$ es de nuevo muy bajo (0,020), por lo
+que la longitud tiene un impacto muy limitado en la predicción del radio.
+
+\textbf{Modelo 3 (radio libre).} Por cada unidad de aumento del radio
+libre, el radio del cuello de botella aumenta 0,592 unidades. La relación
+es significativa ($p = 3,3\times10^{-210}$) y el $R^2$ es ahora sustancial
+(0,597): ambas variables aumentan linealmente una respecto de la otra.
+
+\imageninforme[0.45]{figuras/fig10_reg_radio_tortuosidad.png}
+  {Regresión lineal simple del radio del cuello de botella (eje vertical)
+  sobre la tortuosidad (eje horizontal): observaciones, recta ajustada e
+  intervalo de confianza del 95\,\% de la recta (banda sombreada).}
+  {fig:reg1}
+
+\imageninforme[0.45]{figuras/fig11_reg_radio_longitud.png}
+  {Regresión lineal simple del radio del cuello de botella (eje vertical)
+  sobre la longitud del túnel (eje horizontal), con la recta ajustada y su
+  intervalo de confianza del 95\,\%.}
+  {fig:reg2}
+
+\imageninforme[0.45]{figuras/fig12_reg_radio_radiolibre.png}
+  {Regresión lineal simple del radio del cuello de botella (eje vertical)
+  sobre el radio libre del cuello de botella (eje horizontal), con la recta
+  ajustada y su intervalo de confianza del 95\,\%.}
+  {fig:reg3}
+
+En cada caso, la pendiente representa la dirección y la magnitud de la asociación entre
+el predictor y el radio dentro del modelo lineal. Una pendiente positiva
+indica que, cuando aumenta el predictor, el radio tiende a aumentar; una
+negativa, que tiende a disminuir. Para la tortuosidad y la longitud las
+pendientes son negativas (túneles más tortuosos o más largos se asocian con
+cuellos de botella algo más estrechos), y para el radio libre es positiva
+(asociación fuerte entre dos medidas relacionadas). Estas pendientes
+describen asociaciones estadísticas y no necesariamente relaciones
+biológicas causales; además, en los dos primeros modelos los $R^2$ son muy
+bajos.
+
+
+\subsubsection{Regresión múltiple}
+
+Se ajustó el modelo múltiple de partida con cinco predictores
+(Tabla~\ref{tab:multiple}).
+
+\begin{table}[H]
+\centering
+\caption{Regresión lineal múltiple de \texttt{bottleneck\_\allowbreak radius}
+($n = 1055$; $R^2 = 0,040$, $R^2$ ajustado $= 0,035$,
+$F(5,1049) = 8,68$, $p = 4,4\times10^{-8}$).}
+\label{tab:multiple}
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Término} & \textbf{Coeficiente} & \textbf{Error est.} &
+\textbf{IC 95\,\%} & \textbf{p-value} \\
+\hline
+Intercepto & 0,5376 & 0,100 & [0,342, 0,733] & $<0,001$ \\
+\texttt{tortuosity} & $-$0,1267 & 0,058 & [$-$0,241, $-$0,012] & 0,030 \\
+\texttt{length} & $-$0,0008 & $<$0,001 & [$-$0,002, 0,000] & 0,088 \\
+\texttt{polarity} & 0,0128 & 0,004 & [0,006, 0,020] & $<0,001$ \\
+\texttt{hydrophobicity} & 0,0961 & 0,062 & [$-$0,026, 0,218] & 0,121 \\
+\texttt{charge} & $-$0,0035 & 0,003 & [$-$0,010, 0,003] & 0,282 \\
+\hline
+\end{tabular}
+\end{table}
+
+El modelo es: $b_r = 0,5376 - 0,1267\,tor - 0,0008\,l + 0,0128\,pol +
+0,0961\,hid - 0,0035\,q$. Los errores estándar son bajos para cada
+coeficiente. De nuevo el $R^2$ resulta bajo (0,040) y el ajustado aún más
+(0,035), aunque el modelo en su conjunto es estadísticamente significativo.
+
+En este caso, la polaridad presenta la asociación estadísticamente más clara con el radio en
+el modelo múltiple (coeficiente 0,0128, $p < 0,001$), seguida de la
+tortuosidad (coeficiente $-0,1267$, $p = 0,030$). De estas dos variables, la longitud y la
+tortuosidad tenían significancia elevada por sí solas; en el modelo
+múltiple la tortuosidad sigue siendo significativa ($p = 0,030$), mientras
+que la longitud no lo es ($p = 0,088$). La hidrofobicidad y la carga son, en este modelos, no
+significativas ($p > 0,05$). Esto último, tiene sentido, ya que cuando
+se agregan otros predictores, el coeficiente pasa a representar la
+asociación entre ese predictor y la respuesta manteniendo constantes los
+demás. Si dos predictores están relacionados entre sí, como la tortuosidad y
+la longitud, parte de la asociación que inicialmente parecía corresponder a
+uno puede estar compartida con el otro; por eso, el coeficiente puede
+aumentar o disminuir, cambiar de signo o perder significancia.
+
+Eliminando como criterio los predictores no significativos del modelo
+anterior se construyó un modelo reducido con tortuosidad y polaridad:
+$b_r = 0,5918 - 0,2004\,tor + 0,0103\,pol$, con errores estándar bajos
+(0,043 y 0,003) y ambos coeficientes significativos ($p < 0,001$ y
+$p = 0,001$). El $R^2$ sigue siendo bajo (0,034; ajustado 0,032), y el
+criterio de información de Akaike es prácticamente equivalente al del
+modelo completo ($-88,05$ frente a $-88,74$).
+
+\subsubsection{Multicolinealidad (VIF)}
+
+Se calculó la matriz de correlación entre los predictores del modelo
+múltiple (Figura~\ref{fig:corrpred}) y el VIF de cada uno
+(Tabla~\ref{tab:vif}).
+
+\imageninforme[0.45]{figuras/fig13_corr_predictores.png}
+  {Matriz de correlación de Pearson entre los cinco predictores del modelo
+  múltiple (escala de color: coeficiente de correlación). La correlación
+  más alta es la de tortuosidad y longitud ($r = 0,67$).}
+  {fig:corrpred}
+
+\begin{table}[H]
+\centering
+\caption{Factor de inflación de la varianza (VIF) de los predictores del
+modelo múltiple.}
+\label{tab:vif}
+\small
+\begin{tabular}{lc}
+\hline
+\textbf{Predictor} & \textbf{VIF} \\
+\hline
+\texttt{tortuosity} & 1,86 \\
+\texttt{length} & 1,88 \\
+\texttt{polarity} & 1,32 \\
+\texttt{hydrophobicity} & 1,50 \\
+\texttt{charge} & 1,15 \\
+\hline
+\end{tabular}
+\end{table}
+
+Ccomo puede observarse, la tortuosidad y longitud tienen una correlación fuerte ($r = 0,67$). 
+También existe una correlación moderada negativa entre polaridad e hidrofobicidad
+($r = -0,48$) y una más débil entre carga e hidrofobicidad ($r = 0,35$). Sin
+embargo, ninguna alcanza valores que por sí solos indiquen colinealidad
+severa.
+
+Los VIF obtenidos son todos inferiores a 2, lo que indica baja redundancia entre los predictores. 
+Esto respalda que la pérdida de significancia de la longitud en el modelo
+múltiple no se explica por una multicolinealidad severa, dado que su VIF es
+solo de 1,88. Lo que permite desestimar que se obtengan errores estándar más
+grandes, intervalos de confianza más amplios, coeficientes inestables,
+pérdida de significancia y dificultad para separar el efecto individual de
+predictores relacionados en el modelo utilizado. Es decir, no hay razones para eliminar
+alguna variable por multicolinealidad. Podría eliminarse alguna por cuestiones biológicas, bajo otro
+criterio.
+
+\subsection{Diagnóstico del modelo}
+
+Se analizaron los residuos del modelo múltiple.
+
+\imageninforme[0.45]{figuras/fig14_residuos_ajustados.png}
+  {Residuos (eje vertical) frente a los valores ajustados (eje horizontal)
+  del modelo múltiple, con la línea de referencia en cero. Los puntos se
+  concentran en una región de valores ajustados más altos y la dispersión
+  no es uniforme.}
+  {fig:res}
+
+\imageninforme[0.45]{figuras/fig15_qqplot.png}
+  {Q--Q plot de los residuos del modelo múltiple: cuantiles teóricos de la
+  normal (eje horizontal) frente a cuantiles de los residuos (eje vertical).
+  Los puntos se desvían de la recta de 45$^\circ$ en ambas colas.}
+  {fig:qq}
+
+\imageninforme[0.45]{figuras/fig16_hist_residuos.png}
+  {Distribución de los residuos del modelo múltiple (histograma con
+  estimación de densidad; eje horizontal: residuo; eje vertical:
+  frecuencia). Se observa asimetría hacia la derecha.}
+  {fig:histres}
+
+\imageninforme[0.5]{figuras/fig17_influencia.png}
+  {Gráfico de influencia del modelo múltiple: leverage (eje horizontal) frente
+  a residuos studentizados (eje vertical), con tamaño de punto proporcional a
+  la distancia de Cook.}
+  {fig:infl}
+
+\imageninforme[0.45]{figuras/fig18_cook.png}
+  {Distancia de Cook de cada observación (eje horizontal: índice de la
+  observación; eje vertical: distancia de Cook). La línea punteada marca el
+  umbral $4/n = 0.0038$.}
+  {fig:cook}
+
+\textbf{Linealidad.} En el gráfico de residuos vs.\ ajustados se observa una
+dispersión de puntos que parecen concentrarse más en una región de valores
+ajustados más altos. Esto podría sugerir una muy ligera falta de linealidad
+perfecta o, más probablemente, un problema de homocedasticidad.
+
+\textbf{Normalidad.} En el Q--Q plot los puntos se desvían de la recta en
+las colas, con colas más pesadas de lo esperado para una distribución
+normal. El histograma de residuos muestra una distribución asimétrica hacia
+la derecha, que no se asemeja a una campana. El contraste de Jarque--Bera
+lo confirma ($JB = 283,8$, $p = 2,4\times10^{-62}$; asimetría 0,90, curtosis
+4,79).
+
+\textbf{Homocedasticidad.} Las dispersiones no uniformes de los residuos
+indican heterocedasticidad. La prueba de Breusch--Pagan lo confirma
+($LM = 12,51$, $p = 0,028$): se rechaza la hipótesis nula de
+homocedasticidad. Esto puede afectar la eficiencia de las estimaciones de
+los coeficientes y la validez de los intervalos de confianza y de los
+p-values.
+
+\textbf{Observaciones influyentes.} Con 5 predictores e intercepto
+($p = 6$) y $n = 1055$, el umbral de leverage es $2p/n = 0,0114$, superado
+por \textbf{56 observaciones}. Con el umbral de Cook $4/n = 0,0038$, se
+identifican \textbf{40 observaciones} potencialmente influyentes. Un valor
+alto no significa automáticamente un error: puede ser una observación válida
+que ejerce una influencia considerable sobre la regresión.
+
+\textbf{Autocorrelación residual.} El estadístico de Durbin--Watson es
+1,756 en el modelo múltiple (1,742 y 1,753 en los modelos simple y
+reducido), por debajo de 2, lo que sugiere cierta autocorrelación residual
+positiva.
+
+En resumen, no se cumplen todos los criterios. Los supuestos de normalidad de los residuos y de
+homocedasticidad no se cumplen; la linealidad parece aceptable, pero afectada
+por la heterocedasticidad; y hay 40 puntos que exceden el criterio de Cook y
+varios con leverage alto. Hay observaciones potencialmente influyentes que los gráficos de Cook y 
+de influencia muestran puntos que superan el umbral o que
+tienen un leverage y/o una distancia de Cook considerablemente mayores que
+la mayoría; pueden estar ejerciendo una influencia indebida en las
+estimaciones. Pero esto no implica eliminar alguna observación, porque pueden tratarse
+de valores de una simulación estructural de un canal iónico) o si
+representan genuinamente eventos o condiciones biológicas inusuales pero
+válidas. Su eliminación sesgaría el modelo y limitaría su capacidad de generalizar. 
+Sería más adecuado emplear métodos de regresión más robustos, menos sensibles a valores atípicos e influyentes,
+o realizar transformaciones de variables.
+
+\subsection{Análisis de componentes principales (PCA)}
+
+El PCA se realizó sobre las diez variables seleccionadas, estandarizadas
+(1055 observaciones, sin exclusiones).
+
+\begin{table}[H]
+\centering
+\caption{Varianza explicada y acumulada por componente.}
+\small
+\begin{tabular}{lcccccccccc}
+\hline
+ & PC1 & PC2 & PC3 & PC4 & PC5 & PC6 & PC7 & PC8 & PC9 & PC10 \\
+\hline
+Varianza (\%) & 29,85 & 26,53 & 10,86 & 9,81 & 9,06 & 7,74 & 3,96 & 1,90 & 0,27 & 0,02 \\
+Acumulada (\%) & 29,85 & 56,38 & 67,24 & 77,05 & 86,11 & 93,86 & 97,82 & 99,71 & 99,98 & 100,00 \\
+\hline
+\end{tabular}
+\end{table}
+
+\imageninforme[0.45]{figuras/fig19_scree.png}
+  {Scree plot del PCA: varianza explicada (\%, eje vertical) por cada
+  componente principal (eje horizontal). La curva se aplana a partir de PC3.}
+  {fig:scree}
+
+\imageninforme[0.45]{figuras/fig20_varianza_acumulada.png}
+  {Varianza explicada acumulada (\%, eje vertical) en función del número de
+  componentes (eje horizontal), con referencias en 80\,\% y 90\,\%.}
+  {fig:acum}
+
+\imageninforme[0.45]{figuras/fig21_pca_pc1_pc2.png}
+  {Proyección de los 1055 frames sobre PC1 (29.85\,\% de la varianza, eje
+  horizontal) y PC2 (26.53\,\%, eje vertical). Se observa una nube
+  relativamente homogénea, sin agrupaciones evidentes.}
+  {fig:pca}
+
+\begin{table}[H]
+\centering
+\caption{Loadings de las variables sobre los cinco primeros componentes
+(correlación entre variable estandarizada y componente).}
+\small
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Variable} & \textbf{PC1} & \textbf{PC2} & \textbf{PC3} & \textbf{PC4} & \textbf{PC5} \\
+\hline
+\texttt{length} & 0,806 & 0,559 & $-$0,070 & 0,063 & $-$0,013 \\
+\texttt{dz} & 0,679 & 0,274 & $-$0,089 & 0,555 & 0,315 \\
+\texttt{tortuosity} & 0,467 & 0,543 & $-$0,006 & $-$0,532 & $-$0,375 \\
+\texttt{bottleneck\_\allowbreak radius} & $-$0,120 & $-$0,225 & $-$0,572 & 0,467 & $-$0,529 \\
+\texttt{n\_\allowbreak layers} & 0,818 & 0,435 & $-$0,017 & 0,024 & $-$0,093 \\
+\texttt{charge} & $-$0,227 & 0,390 & $-$0,389 & $-$0,145 & 0,585 \\
+\texttt{hydrophobicity} & $-$0,605 & 0,651 & $-$0,092 & 0,105 & 0,023 \\
+\texttt{polarity} & 0,360 & $-$0,671 & $-$0,422 & $-$0,255 & 0,149 \\
+\texttt{logd} & $-$0,603 & 0,754 & 0,140 & 0,131 & $-$0,108 \\
+\texttt{mutability} & 0,253 & $-$0,373 & 0,623 & 0,233 & 0,045 \\
+\hline
+\end{tabular}
+\end{table}
+
+\imageninforme[0.55]{figuras/fig22_loadings_heatmap.png}
+  {Mapa de calor de los loadings (variables originales en el eje vertical,
+  componentes principales en el eje horizontal; escala de color: loading, de
+  $-$1 a 1).}
+  {fig:load}
+
+ Según el scree plot se podrían conservar hasta 6 o 7 componentes (el séptimo explica 4\,\% de la
+varianza); entre la componente 3 y la 6 no hay mucha diferencia (10.9\,\% a
+7.7\,\%). Según la varianza acumulada, con PC5 se alcanza entre el 80\,\% y
+el 90\,\% (86.1\,\%), por lo que para reducir dimensionalidad se podrían
+elegir hasta 5 componentes.
+
+Las variables que contribuyen principalmente a PC1, por orden de
+loading absoluto: \texttt{n\_\allowbreak layers} (0.82), \texttt{length} (0.81), \texttt{dz}
+(0.68), \texttt{hydrophobicity} ($-0.61$), \texttt{logd} ($-0.60$) y
+\texttt{tortuosity} (0.47); \texttt{polarity}, \texttt{mutability}, \texttt{charge} y
+\texttt{bottleneck\_\allowbreak radius} contribuyen menos. Mientras que las que contribuyen principalmente a PC2: \texttt{logd} (0.75),
+\texttt{polarity} ($-0.67$), \texttt{hydrophobicity} (0.65), \texttt{length} (0.56) y
+\texttt{tortuosity} (0.54), seguidas de \texttt{n\_\allowbreak layers}, \texttt{charge},
+\texttt{mutability} y \texttt{dz}. Dado, esto, tanto tanto PC1 como PC2 tienen loadings de longitud, dz, tortuosidad y radio del
+cuello de botella, así que no hay un único componente que pueda
+interpretarse como una dimensión puramente geométrica : PC1 es la que más se
+aproxima, por \texttt{n\_\allowbreak layers}, \texttt{length} y \texttt{dz}), mientras que
+PC2 concentra más loadings de carga, hidrofobicidad, polaridad y logD, por lo
+que puede interpretarse como una dimensión predominantemente
+fisicoquímica.
+
+\subsection{Clustering}
+
+Se aplicaron k-means y clustering jerárquico de Ward sobre las variables
+estandarizadas (Tabla~\ref{tab:clust}).
+
+\begin{table}[H]
+\centering
+\caption{Métricas de clustering según el número de clusters $k$.}
+\label{tab:clust}
+\small
+\begin{tabular}{cccc}
+\hline
+\textbf{$k$} & \textbf{Inercia (k-means)} & \textbf{Silhouette k-means} & \textbf{Silhouette Ward} \\
+\hline
+2 & 8566,7 & 0,178 & 0,164 \\
+3 & 7210,4 & 0,170 & 0,131 \\
+4 & 6622,5 & 0,143 & 0,128 \\
+5 & 6264,2 & 0,129 & 0,086 \\
+6 & 5939,2 & 0,127 & 0,082 \\
+\hline
+\end{tabular}
+\end{table}
+
+\imageninforme[0.42]{figuras/fig23_kmeans_codo.png}
+  {Método del codo para k-means: inercia (eje vertical) frente al número de
+  clusters $k$ (eje horizontal), con $k = 2$ y $k = 3$ destacados.}
+  {fig:codo}
+
+\imageninforme[0.42]{figuras/fig24_kmeans_silhouette.png}
+  {Coeficiente de silhouette de k-means (eje vertical) frente al número de
+  clusters $k$ (eje horizontal).}
+  {fig:sil}
+
+\imageninforme[0.9]{figuras/fig25_kmeans_pca.png}
+  {Asignaciones de k-means para $k = 2$ (izquierda) y $k = 3$ (derecha)
+  proyectadas sobre PC1 (eje horizontal) y PC2 (eje vertical); el color
+  indica el cluster. K-means tiende a repartir las observaciones a lo largo
+  de PC1.}
+  {fig:kmpca}
+
+\imageninforme[0.8]{figuras/fig27_dendrograma.png}
+  {Dendrograma del clustering jerárquico de Ward (truncado a los últimos 30
+  grupos fusionados; eje horizontal: observaciones o grupos fusionados; eje
+  vertical: distancia de fusión).}
+  {fig:dendro}
+
+\imageninforme[0.9]{figuras/fig28_ward_pca.png}
+  {Asignaciones del clustering de Ward para $k = 2$ (izquierda) y $k = 3$
+  (derecha) sobre PC1 (eje horizontal) y PC2 (eje vertical). Con $k = 2$ la
+  partición se relaciona más con PC2.}
+  {fig:wardpca}
+
+\imageninforme[0.45]{figuras/fig29_silhouette_comparacion.png}
+  {Comparación del coeficiente de silhouette (eje vertical) entre k-means y
+  Ward para $k = 2$ y $k = 3$ (eje horizontal). Todos los valores quedan
+  por debajo de 0.25.}
+  {fig:silcomp}
+
+Los tamaños de los clusters fueron: k-means con $k = 2$, 428 y 627 frames;
+k-means con $k = 3$, 336, 453 y 266; Ward con $k = 2$, 782 y 273; Ward con
+$k = 3$, 273, 561 y 221. El acuerdo entre ambos métodos fue bajo: ARI
+$= 0.022$ para $k = 2$ y ARI $= 0.203$ para $k = 3$.
+
+\begin{table}[H]
+\centering
+\caption{Perfil medio de los clusters de k-means con $k = 2$ (variables
+originales).}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccccccccc}
+\hline
+\textbf{Cluster} & $n$ & \texttt{length} & \texttt{dz} & \texttt{tortuosity} &
+\texttt{bottleneck\_\allowbreak radius} & \texttt{n\_\allowbreak layers} & \texttt{charge} &
+\texttt{hydrophobicity} & \texttt{polarity} & \texttt{logd} & \texttt{mutability} \\
+\hline
+0 & 428 & 170.93 & 82.85 & 2.066 & 0.272 & 146.94 & $-$1.04 & 0.032 & 11.06 & 0.281 & 78.78 \\
+1 & 627 & 140.30 & 73.46 & 1.914 & 0.335 & 119.19 & $-$0.24 & 0.108 & 10.87 & 0.378 & 78.39 \\
+\hline
+\end{tabular}
+\end{table}
+
+\imageninforme[0.55]{figuras/fig26_kmeans_perfiles_k2.png}
+  {Perfil de los clusters de k-means ($k = 2$): media estandarizada de cada
+  variable (eje horizontal) por cluster (eje vertical; escala de color:
+  media estandarizada). El cluster 0 agrupa túneles más largos y con más
+  capas.}
+  {fig:perf}
+
+Los resultados no proporcionan evidencia sólida de una estructura de clusters bien definida.
+Tanto para k-means como para Ward, los coeficientes de silhouette son bajos,
+con valores máximos cercanos a 0,175 para las soluciones de dos y tres
+clusters, lo que indica una separación débil y un considerable solapamiento.
+Aunque el método del codo muestra posibles cambios de pendiente en $k = 2$ y
+$k = 3$, estos no son suficientemente pronunciados para justificar una
+partición clara, y la representación en PCA muestra una nube de puntos
+relativamente homogénea. Aunque es posible obtener dos o tres clusters con
+ambos algoritmos, no hay evidencia suficiente para considerar que
+representen grupos naturales bien definidos.
+
+De hecho, los clusters no están claramente separados y no hay manera de
+interpretarse como estados estructurales bien definidos. Los valores de
+silhouette ($<0,25$, próximos a 0,175 en el mejor caso) indican una
+separación débil. Además, k-means parece distribuir las observaciones
+principalmente a lo largo de PC1, mientras que Ward muestra, con dos
+clusters, una partición más relacionada con PC2: los algoritmos identifican
+particiones distintas, sin una estructura de separación consistente. El ARI
+cercano a cero respalda esta interpretación.
+
+
+\subsection{Bootstrap}
+
+\subsubsection{Bootstrap de una correlación}
+
+Se tomó la asociación entre \texttt{bottleneck\_\allowbreak radius} y \texttt{tortuosity}.
+La correlación observada es $r = -0.1535$ ($p = 5,4\times10^{-7}$).
+
+\imageninforme[0.55]{figuras/fig33_bootstrap_correlacion.png}
+  {Distribución bootstrap de la correlación de Pearson entre el radio del
+  cuello de botella y la tortuosidad (2000 réplicas; eje horizontal:
+  correlación; eje vertical: densidad), con la estimación observada y los
+  intervalos de confianza del 95\,\% bootstrap y de Fisher.}
+  {fig:bootr}
+
+\begin{table}[H]
+\centering
+\caption{Correlación entre \texttt{bottleneck\_\allowbreak radius} y \texttt{tortuosity}:
+comparación de intervalos del 95\,\%.}
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Método} & \textbf{Estimación} & \textbf{IC inferior} & \textbf{IC superior} & \textbf{Anchura} \\
+\hline
+Paramétrico (Fisher) & $-$0,1535 & $-$0,2119 & $-$0,0940 & 0,1179 \\
+Bootstrap percentil & $-$0,1539 & $-$0,2096 & $-$0,0965 & 0,1132 \\
+\hline
+\end{tabular}
+\end{table}
+
+La correlación observada fue $-0,1535$ y el intervalo de Fisher es $[-0,212, -0,094]$; mediante bootstrap
+se obtuvo una media de $-0,1539$ con un IC del 95\,\% $[-0,210, -0,097]$,
+superponible con el paramétrico, lo que es un buen indicador de similaridad de los resultados. De hecho, la
+distribución obtenida es aproximadablemente simétrica como puede verse en el gráfico así como
+según el skewness calculado (0,065).
+
+
+\subsubsection{Bootstrap de la pendiente de regresión}
+
+\begin{table}[H]
+\centering
+\caption{Pendiente de \texttt{bottleneck\_\allowbreak radius} $\sim$ \texttt{tortuosity}
+(pendiente observada: $-0.2166$): intervalos del 95\,\% según el método.}
+\label{tab:boot}
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Método} & \textbf{Pendiente media} & \textbf{IC inferior} & \textbf{IC superior} & \textbf{Anchura} \\
+\hline
+Paramétrico (OLS) & $-$0,2166 & $-$0,3010 & $-$0,1323 & 0,1686 \\
+Bootstrap convencional & $-$0,2170 & $-$0,2971 & $-$0,1346 & 0,1625 \\
+Block bootstrap global ($L = 10$) & $-$0,2168 & $-$0,3006 & $-$0,1279 & 0,1728 \\
+Block bootstrap segmentado & $-$0,2309 & $-$0,3147 & $-$0,1461 & 0,1686 \\
+\hline
+\end{tabular}
+\end{table}
+
+\imageninforme[0.55]{figuras/fig34_bootstrap_pendiente.png}
+  {Distribución bootstrap de la pendiente de la regresión del radio sobre la
+  tortuosidad (2000 réplicas; eje horizontal: pendiente; eje vertical:
+  densidad), con la pendiente observada, los IC del 95\,\% bootstrap y
+  paramétrico, y la referencia en cero.}
+  {fig:bootb}
+
+La pendiente observada fue $-0,2166$, con IC paramétrico $[-0,301, -0,132]$; el bootstrap dio una media de $-0,217$
+con IC $[-0,297, -0,135]$ (desviación estándar bootstrap 0,042, similar al
+error estándar paramétrico de 0,043), con una distribución simétrica y
+centrada, y el 100\,\% de las réplicas con el mismo signo que la pendiente
+observada. Esto indica estabilidad en valor y en signo. Por lo cual, el resultado bootstrap
+coincide y se superpone con el IC del 95\,\% paramétrico.
+
+Esto solo asegura la fiabilidad estadística de la pendiente; debe recordarse que la correlación es muy baja
+($r = -0,15$) y que el $R^2$ ajustado (0,023) indica que el modelo explica
+una proporción muy pequeña de la variabilidad del radio. Existe una
+asociación lineal negativa estadísticamente detectable, pero su capacidad
+para explicar o predecir las variaciones del radio a partir de la tortuosidad
+es limitada: considerada de forma aislada, la tortuosidad no es un predictor
+suficientemente informativo.
+
+\subsubsection{Block bootstrap}
+
+Dado que los frames consecutivos pueden estar correlacionados, se comparó el
+bootstrap convencional con el bootstrap por bloques móviles (longitud 10).
+La sensibilidad a la longitud del bloque se muestra en la
+Tabla~\ref{tab:bloque}.
+
+\begin{table}[H]
+\centering
+\caption{Sensibilidad del block bootstrap a la longitud del bloque
+(pendiente de \texttt{bottleneck\_\allowbreak radius} $\sim$ \texttt{tortuosity}).}
+\label{tab:bloque}
+\small
+\begin{tabular}{cccc}
+\hline
+\textbf{Longitud de bloque} & \textbf{Pendiente media} & \textbf{IC 95\,\%} & \textbf{Anchura} \\
+\hline
+6 & $-$0,2177 & [$-$0,3018, $-$0,1270] & 0,1748 \\
+10 & $-$0,2186 & [$-$0,3038, $-$0,1337] & 0,1700 \\
+32 & $-$0,2166 & [$-$0,2894, $-$0,1465] & 0,1429 \\
+\hline
+\end{tabular}
+\end{table}
+
+\imageninforme[0.55]{figuras/fig35_bootstrap_conv_vs_bloques.png}
+  {Distribuciones bootstrap de la pendiente (eje horizontal; eje vertical:
+  densidad) con remuestreo convencional y por bloques, con la pendiente
+  original y la referencia en cero.}
+  {fig:bootcb}
+
+\imageninforme[0.55]{figuras/fig36_ic_comparacion.png}
+  {Comparación de los intervalos de confianza del 95\,\% de la pendiente
+  (eje horizontal) entre el método paramétrico (OLS), el bootstrap
+  convencional y el block bootstrap; la línea punteada marca el cero.}
+  {fig:ics}
+
+\imageninforme[0.55]{figuras/fig37_block_bootstrap_segmentos.png}
+  {Distribución del block bootstrap segmentado por tramos estructurales
+  (frames 0--199, 200--799 y 800--1054) de la pendiente (eje horizontal;
+  eje vertical: densidad), con el IC del 95\,\% segmentado.}
+  {fig:bootseg}
+
+En todos los bootstraps realizados los intervalos se superponen con el
+paramétrico y ninguno incluye el cero. Los intervalos por bloques son algo
+más amplios que el convencional con longitudes de bloque cortas (0,173 y
+0,170 frente a 0,162), pero el de bloque 32 es más estrecho (0,143), por lo
+que la anchura depende de la longitud del bloque elegida.
+
+\subsection{Prueba de permutación}
+
+Se comparó el radio del cuello de botella entre los dos clusters de k-means
+($k = 2$) con una prueba de permutación de la diferencia de medias: bajo $H_0$, las
+etiquetas podrían reasignarse sin alterar la distribución conjunta
+relevante de los datos. Por lo cual, como $H_0$, no existe diferencia entre las medias de \texttt{bottleneck\_\allowbreak radius} de
+los dos grupos; $H_1$, existe una diferencia. El grupo A es el cluster 0
+($n = 428$, media 0,2716, DE 0,2284, mediana 0,257) y el grupo B es el
+cluster 1 ($n = 627$, media 0.3346, DE 0,2371, mediana 0,309). La diferencia
+observada (A $-$ B) es $-0,0630$.
+
+\imageninforme[0.55]{figuras/fig38_permutacion_nula.png}
+  {Distribución nula de la diferencia de medias del radio del cuello de
+  botella entre los grupos (10\,000 permutaciones de las etiquetas; eje
+  horizontal: diferencia de medias A $-$ B; eje vertical: densidad), con la
+  diferencia observada ($-0.063$) y los extremos de la prueba bilateral.}
+  {fig:perm}
+
+\imageninforme[0.45]{figuras/fig39_permutacion_boxplot.png}
+  {Radio del cuello de botella (eje vertical) en cada cluster de k-means
+  (eje horizontal), con los puntos individuales superpuestos.}
+  {fig:permbox}
+
+El p-value bilateral de permutación (con corrección de Monte Carlo) es
+$1\times10^{-4}$, que corresponde al valor mínimo alcanzable con 10\,000
+permutaciones: ninguna permutación igualó la diferencia observada.
+
+Por otro lado, con una diferencia de medias de $-0,063$ y un p-value de permutación de 0,0001,
+existe evidencia estadística de una diferencia entre las medias, si se
+cumplen los supuestos de la prueba. La correlación punto-biserial entre la
+pertenencia al cluster y el radio es débil ($r = 0,131$, $p = 1,8\times
+10^{-5}$; Spearman $\rho = 0,135$).
+
+Pero la dependencia temporal vuelve a ser problemática en esta prueba, dado que los
+frames consecutivos pueden estar correlacionados y existen cambios
+estructurales aparentes alrededor de los frames 200 y 800. La permutación
+convencional mezcla observaciones de diferentes momentos y destruye la
+estructura temporal; en consecuencia, su p-value podría ser demasiado
+pequeño y la evidencia de diferencias entre clusters parecer más fuerte de
+lo que realmente es. Si los dos clusters corresponden esencialmente a dos
+estados temporales continuos, no es válido asumir que sus etiquetas se
+pueden intercambiar libremente.
+
+\subsection{Análisis temporal}
+
+Se graficaron en función del frame \texttt{length}, \texttt{tortuosity},
+\texttt{bottleneck\_\allowbreak radius} y tres variables fisicoquímicas (\texttt{logd},
+\texttt{hydrophobicity} y \texttt{charge}).
+
+\imagenalta[0.62]{figuras/fig04_series_temporales.png}
+  {Series temporales de longitud, tortuosidad, radio del cuello de botella,
+  logD, hidrofobicidad y carga a lo largo de los 1055 frames (eje
+  horizontal: número de frame, comparten el mismo eje; eje vertical: valor
+  de cada variable).}
+  {fig:series}
+
+En general no se observan, tendencias temporales sostenidas en \texttt{bottleneck\_\allowbreak radius}, \texttt{charge},
+\texttt{logd} ni \texttt{hydrophobicity}, que presentan principalmente
+fluctuaciones alrededor de un valor aproximadamente constante. En
+\texttt{length} y, en menor medida, en \texttt{tortuosity} el comportamiento es
+diferente: al comienzo presentan valores más elevados que posteriormente
+disminuyen (cerca del frame 200), hasta alcanzar una región donde las
+fluctuaciones se producen alrededor de un valor aproximadamente constante.
+Esto podría interpretarse como un comportamiento transitorio o de relajación
+inicial, seguido de un régimen más estable.
+
+De hecho, hay periódos de estabilidad, principalmente después
+del comportamiento inicial de la longitud, las variables fluctúan alrededor
+de una línea aproximadamente horizontal, sin tendencia evidente. Puede
+hablarse de un período de estabilidad estadística, aunque no de ausencia de
+variaciones.
+
+Por otro lado, como era de esperarse, las variables presentan variaciones
+alrededor de un valor medio, con picos puntuales en algunos frames:
+tortuosidad, longitud, logD e hidrofobicidad tienen sus mayores
+fluctuaciones al principio; el radio del cuello de botella las tiene más
+hacia el final; y la carga presenta picos de valores negativos a lo largo de
+toda la dinámica.
+
+No obstante, es dificil determinar cambios abruptos bien definidos. Se observan picos o valores
+puntuales alejados del comportamiento habitual, pero no necesariamente
+cambios abruptos sostenidos en el nivel de la variable: hay fluctuaciones de
+gran amplitud en algunas observaciones, pero no parece haber un cambio
+permanente de régimen.
+
+
+\subsubsection{Clusters a lo largo del tiempo}
+
+Se representó la asignación de k-means ($k = 2$) a lo largo de los frames.
+El cluster 0 es el de menor radio medio (0.272) y el cluster 1 el de mayor
+(0.335).
+
+\imageninforme[0.8]{figuras/fig30_clusters_vs_frame.png}
+  {Evolución temporal de los clusters de k-means ($k = 2$): cluster asignado
+  (eje vertical) para cada frame (eje horizontal).}
+  {fig:cf1}
+
+\imageninforme[0.8]{figuras/fig31_clusters_radio_frame.png}
+  {Panel superior: cluster asignado por frame. Panel inferior: evolución del
+  radio del cuello de botella (eje vertical) a lo largo de los frames (eje
+  horizontal compartido).}
+  {fig:cf2}
+
+\imageninforme[0.42]{figuras/fig32_radio_por_cluster.png}
+  {Distribución del radio del cuello de botella (eje vertical) por cluster
+  (eje horizontal), con boxplot y puntos individuales.}
+  {fig:rcl}
+
+A partir de estos gráficos, hasta aproximadamente
+el frame 200 predomina el cluster 0; luego el cluster 1 aparece más
+persistentemente y el cluster 0 menos, hasta cerca del frame 800, donde
+ambos aparecen de forma alternada. Esto se corresponde con los gráficos de
+las variables: en el frame 200 hay un cambio en la media de la tortuosidad y
+la longitud, y en este caso se hace evidente un aparente segundo cambio en
+el frame 800. De hecho, aparentemente hay un pasaje de estado dada la frecuencia de los clusters en el frame 200, donde
+predomina el cluster 0 antes y el cluster 1 después. Aunque, entre el frame 200 y el 800 el sistema permanece más tiempo en el
+cluster 1, aunque con alternancias frecuentes.
+
+Sin embargo, los clusters se asocian solo débilmente con el radio (correlación punto-biserial
+0,131), por lo que ninguno parece representar un cambio de estado debido a
+un cambio local del radio del cuello de botella.
+
+
+% ============================================================
+% 4. DISCUSIÓN
+% ============================================================
+\section{Discusión}
+
+\subsection{Magnitud de los efectos}
+
+La significación estadística no equivale a importancia explicativa. Las
+regresiones simples del radio sobre la tortuosidad y la longitud tienen
+p-values muy pequeños ($5,4\times10^{-7}$ y $1,9\times10^{-6}$), pero
+$R^2$ ajustados de 0.023 y 0.020: cada modelo explica alrededor del 2\,\% de
+la variabilidad del radio. El modelo múltiple solo eleva el $R^2$ ajustado a
+0.035. Las asociaciones fuertes del conjunto de datos ($r = 0,87$ entre
+logD e hidrofobicidad; $0,77$ entre el radio y el radio libre; $0,76$ entre
+longitud y dz; $0,67$ entre longitud y tortuosidad) se dan entre variables
+emparentadas por construcción o dentro de una misma familia de medidas
+(geométrica o fisicoquímica), no entre estas familias y el radio. La
+asociación entre el cluster y el radio (diferencia de medias de 0,063, con
+$r = 0,13$) es también de magnitud pequeña frente a una desviación estándar
+del radio de 0,24.
+
+\subsection{Incertidumbre}
+
+Los intervalos de confianza paramétricos y los de bootstrap (convencional y
+por bloques) son muy similares (por ejemplo, anchuras de 0,169, 0,162 y 0,173
+para la pendiente de la tortuosidad) y ninguno incluye el cero. Esto indica
+estabilidad de la estimación, pero no valida el modelo: un bootstrap estable
+no demuestra que el modelo sea correcto, ni ausencia de sesgos, ni
+causalidad; solo muestra que la concordancia entre procedimientos de
+estimación es buena. Además, la anchura del intervalo por bloques depende de
+la longitud del bloque (0,173, 0,170 y 0,143 para $L = 6, 10$ y 32).
+
+\subsection{Supuestos}
+
+El diagnóstico del modelo múltiple muestra que no se cumplen
+razonablemente todos los supuestos: hay heterocedasticidad (Breusch--Pagan,
+$p = 0,028$), residuos con colas pesadas y asimetría positiva (Jarque--Bera,
+$p \approx 10^{-62}$), 56 observaciones con leverage alto y 40 con
+distancia de Cook elevada. En consecuencia, los errores estándar, los
+intervalos y los p-values de la regresión convencional deben interpretarse
+con cautela, y se aconseja contrastar la robustez del modelo (regresión
+robusta, transformaciones). Los VIF entre 1,15 y 1,88 descartan
+multicolinealidad severa, de modo que la pérdida de significancia de la
+longitud en el modelo múltiple no se atribuye automáticamente a un problema
+de colinealidad: la longitud puede solaparse parcialmente con la tortuosidad
+sin que ello demuestre que carezca de relevancia estructural. Por último, el
+PCA y el clustering asumen que la estandarización y la distancia euclídea
+son adecuadas para variables de naturaleza y distribución distintas
+(incluidas variables enteras y asimétricas).
+Otro supuesto roto, es el de la independencia de las observaciones : El bootstrap convencional por
+pares remuestrea filas individuales con reemplazo, como si cada observación
+aportara información independiente; sin embargo, en una trayectoria
+temporal la estructura de una observación puede depender de los frames
+anteriores o posteriores. Es decir, no se tienen 1055 unidades independientes de
+información : El número efectivo de observaciones depende
+de la intensidad y la duración de la autocorrelación temporal, entre otros
+factores. 
+
+\subsection{Dependencia temporal}
+
+Como se mencionó en los supuestos, este sistema carece de independencia temporal y 
+algunos problemas se derivan de la dependencia temporal. Es decir, en ciertos intervalos de frames pueden ocurrir eventos
+atípicos biológicamente válidos que generen asimetrías si no se estudian
+correctamente, y que pueden observarse o no según el tiempo total de
+simulación: una simulación corta, o con técnicas que no permiten observarlos
+con facilidad, puede llevar a concluir que no existen. Similarmente, existen
+cambios estructurales que pueden ser periódicos y dar lugar a intervalos que
+deberían estudiarse por segmentación y no en conjunto.
+
+Y es por ello que hay que seleccionar bien los conjuntos de frames. Muchos frames aportan información parcialmente redundante. 
+Si representan una misma configuración estructural que cambia lentamente, no equivalen a
+cuatro observaciones independientes. Por ello, se tuvo que remuestrear por separado, ya que eso puede
+romper la dependencia temporal y hacer que el tamaño efectivo de la muestra
+sea menor que el número total de frames. Si esto no se realiza, los
+errores estándar pueden quedar subestimados, los intervalos de confianza
+resultar demasiado estrechos y los p-values demasiado pequeños, lo que
+aumenta el riesgo de detectar asociaciones significativas que no están
+respaldadas por tanta información independiente como aparenta el tamaño de la
+muestra. No obstante, la dirección y la magnitud del error dependen de la
+estructura de dependencia y del estadístico analizado.
+
+
+\subsection{Validación y data leakage}
+
+La selección de variables con todos los datos antes de una validación
+cruzada produce estimaciones optimistas del rendimiento. El pipeline
+propuesto evita esa fuga aprendiendo la selección únicamente con los datos
+de entrenamiento de cada partición, respetando el orden temporal y dejando
+un test final intacto. La validación debe realizarse sobre datos que no
+participaron en el entrenamiento porque solo así se evalúa la capacidad de
+generalización; en trayectorias de MD, además, conviene separar los datos
+respetando su dependencia temporal. La aplicación realizada mostró, sin
+embargo, un límite práctico: al incluir como candidata una variable idéntica
+a la respuesta, el RMSE carece de sentido, lo que subraya que la validación
+correcta requiere también una depuración previa de redundancias evidentes.
+
+\subsection{Posibles limitaciones}
+
+\begin{itemize}
+  \item Las capacidades explicativas de los modelos son muy bajas
+  ($R^2$ ajustado entre 0.02 y 0.035) para la respuesta elegida.
+  \item Incumplimiento de normalidad y homocedasticidad, observaciones
+  influyentes y posible autocorrelación residual (Durbin--Watson menor que
+  2).
+  \item Dependencia temporal no modelada explícitamente: no se estimó la
+  autocorrelación ni el tamaño muestral efectivo, y el número de frames
+  disponibles proviene de una única trayectoria.
+  \item Cambios aparentes en los frames 200 y 800 identificados
+  visualmente; no se comprobaron con una prueba formal de puntos de cambio.
+  \item Clustering débil (silhouette $<0.25$, ARI cercano a 0 para
+  $k = 2$) y dependiente del algoritmo.
+  \item Relaciones no lineales, interacciones o características
+  estructurales no incluidas podrían explicar la variabilidad del radio.
+  \item La prueba de permutación convencional, que no respeta la estructura
+  temporal, puede subestimar el p-value.
+  \item En el ejercicio de validación, la inclusión de una variable
+  duplicada de la respuesta invalida la cifra de RMSE obtenida.
+\end{itemize}
+
+\subsection{Significado biológico}
+
+Los resultados sugieren que la geometría global del túnel de TMEM63A
+(longitud y tortuosidad, que covarían con dz) presenta variaciones temporales
+coordinadas, mientras que el radio local del cuello de botella (la variable
+que concentra la variabilidad relativa, con CV = 76\,\%, y los valores
+extremos abiertos o colapsados) no queda explicado por ellas: un túnel puede
+ser más largo o sinuoso sin que su cuello de botella se estreche de forma
+proporcional. En una imagen biológica, esto es compatible con una dinámica
+local del cuello de botella (apertura y cierre locales) relativamente
+independiente del recorrido global. Las variables fisicoquímicas muestran
+patrones propios de covariación (por ejemplo, hidrofobicidad y logD
+reflejan propiedades de interacción con entornos lipídicos y acuosos, y la
+hidrofobicidad es mayor con cargas cercanas a cero), pero no se encontró
+una asociación independiente clara con el radio. El PCA indica que
+intervienen varias dimensiones, una predominantemente fisicoquímica (PC2) y
+otra con mayor peso geométrico (PC1), y el clustering no apoya estados
+discretos: la variabilidad se describe mejor como cambios graduales y
+combinaciones de variables. En todos los casos se describen asociaciones y no
+mecanismos, y no se establece causalidad.
+
+
+% ============================================================
+% 5. CONCLUSIONES
+% ============================================================
+\section{Conclusiones}
+
+La variabilidad del túnel de TMEM63A presenta una estructura compleja que no puede explicarse mediante una única variable. Las características geométricas globales muestran una relación entre sí: la longitud y la tortuosidad covarían de forma marcada ($r = 0.67$) y sus medias presentan cambios alrededor del frame 200, mientras que la trayectoria también evidencia variaciones temporales a lo largo del análisis. En cuanto al radio del cuello de botella, pese a ser la variable de mayor dispersión relativa, solo se observa una asociación negativa débil con la tortuosidad (pendiente $-0.2166$), que mantiene su significación en el modelo múltiple ($p = 0.030$) y muestra estabilidad bajo bootstrap (correlación media $-0.1539$). Sin embargo, su escasa capacidad explicativa ($R^2$ ajustado = 0.023) indica que la tortuosidad explica solo una pequeña parte de la variabilidad del radio. Por otra parte, la falta de significación independiente de la carga y la hidrofobicidad no permite descartar su posible contribución, que podría depender de relaciones no lineales o de interacciones con otras variables.
+
+Respecto de la existencia de diferentes estados estructurales del túnel, el PCA indica varias dimensiones de variabilidad, mientras que los resultados del clustering no respaldan la presencia de grupos claramente diferenciados (silhouette próximo a 0.175 y ARI cercano a cero). Por tanto, los datos son más compatibles con una variación continua y con patrones asociados a la evolución temporal que con estados estructurales discretos bien definidos. Además, la posible diferencia de radio entre clusters no puede interpretarse como independiente de dicha evolución temporal, dada la débil separación entre grupos y la falta de concordancia entre los métodos de clustering. Finalmente, la dependencia temporal entre frames, la heterocedasticidad, la falta de normalidad de los residuos y las limitaciones del procedimiento de validación obligan a interpretar los resultados como exploratorios. En consecuencia, las asociaciones observadas no permiten establecer relaciones causales ni identificar el mecanismo estructural responsable de los cambios del túnel. Para avanzar, será necesario realizar análisis que tengan en cuenta la autocorrelación temporal, comprobar formalmente los puntos de cambio y evaluar modelos capaces de representar relaciones no lineales.
+
+% ============================================================
+% 6. ANEXO
+% ============================================================
+\section{Anexo}
+
+\subsection{Criterios de interpretación}
+
+Skewness: $|s| < 0.5$ aproximadamente simétrica; $0.5 \leq s < 1$
+moderadamente asimétrica hacia la derecha; $s \geq 1$ marcada hacia la
+derecha; y las correspondientes hacia la izquierda para $s < 0$.
+
+Regla de Tukey para outliers: valor $<$ Q1 $-$ 1.5$\times$IQR o valor $>$
+Q3 $+$ 1.5$\times$IQR.
+
+Silhouette: $<0$ asignaciones posiblemente inadecuadas o grupos
+solapados; $0$--$0.25$ separación débil; $0.25$--$0.5$ estructura razonable;
+$0.5$--$0.7$ buena separación; $>0.7$ separación marcada.
+
+ARI: cercano a 0, acuerdo similar al esperado por azar; entre 0.5 y 0.75,
+concordancia moderada a buena; $>0.75$, concordancia alta; cercano a 1,
+particiones idénticas.
+
+\end{document}

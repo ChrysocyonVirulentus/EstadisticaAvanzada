@@ -1,0 +1,41 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Resumen}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Introducción}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Problema biológico}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Características de los datos}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Pregunta estadística}{3}{subsection.1.3}%
+\contentsline {section}{\numberline {2}Materiales y Métodos}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Dataset}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Variables utilizadas y criterios de selección}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Métodos estadísticos}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Métodos de remuestreo}{5}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Métodos de validación}{5}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Resultados}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Exploración del dataset}{6}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Distribuciones}{7}{subsubsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.2}Correlación}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Regresión}{13}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Regresión lineal simple}{13}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Regresión múltiple}{14}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Multicolinealidad (VIF)}{15}{subsubsection.3.3.3}%
+\contentsline {subsection}{\numberline {3.4}Diagnóstico del modelo}{16}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Análisis de componentes principales (PCA)}{18}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Clustering}{21}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Bootstrap}{24}{subsection.3.7}%
+\contentsline {subsubsection}{\numberline {3.7.1}Bootstrap de una correlación}{24}{subsubsection.3.7.1}%
+\contentsline {subsubsection}{\numberline {3.7.2}Bootstrap de la pendiente de regresión}{25}{subsubsection.3.7.2}%
+\contentsline {subsubsection}{\numberline {3.7.3}Block bootstrap}{26}{subsubsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.8}Prueba de permutación}{27}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.9}Análisis temporal}{28}{subsection.3.9}%
+\contentsline {subsubsection}{\numberline {3.9.1}Clusters a lo largo del tiempo}{30}{subsubsection.3.9.1}%
+\contentsline {section}{\numberline {4}Discusión}{31}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Magnitud de los efectos}{31}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Incertidumbre}{31}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Supuestos}{31}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Dependencia temporal}{32}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Validación y data leakage}{32}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Posibles limitaciones}{32}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Significado biológico}{33}{subsection.4.7}%
+\contentsline {section}{\numberline {5}Conclusiones}{33}{section.5}%
+\contentsline {section}{\numberline {6}Anexo}{34}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Criterios de interpretación}{34}{subsection.6.1}%
